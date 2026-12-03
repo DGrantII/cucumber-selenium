@@ -30,9 +30,9 @@ Feature: Moon requirements in the browser
     Then "<name>" should be "<result>"
     Examples:
       | name       | path | result  |
-      | JPG Moon | C:\Users\dj409\OneDrive\Desktop\jira-project-1\images\JPG-Moon.jpg | valid |
-      | PNG Moon | C:\Users\dj409\OneDrive\Desktop\jira-project-1\images\PNG-Moon.png | valid |
-      | GIF Moon | C:\Users\dj409\OneDrive\Desktop\jira-project-1\images\GIF-Moon.gif | invalid |
+      | JPG Moon | C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\JPG-Moon.jpg | valid |
+      | PNG Moon | C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\PNG-Moon.png | valid |
+      | GIF Moon | C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\GIF-Moon.gif | invalid |
 
   Scenario Outline: Validating moon deletion
     Given User logs in using credentials: "Batman", "Iamthenight1939"
