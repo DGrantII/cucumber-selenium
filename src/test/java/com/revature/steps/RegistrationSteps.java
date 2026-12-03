@@ -1,34 +1,45 @@
 package com.revature.steps;
 
+import static com.revature.hooks.Hooks.*;
+
+import com.revature.pom.Registration;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class RegistrationSteps {
-    // Given statement about what we're testing
-    @Given("The registration system is available")
-    public void registrationSystemIsAvailable() {
-        System.out.println("Registration is available");
+    Registration registration = pages.getRegistrationPage();
+
+    @Given("The navigates to the registration page")
+    public void navigateToRegistation() {
+        pages.getLoginPage().openLoginPage();
+        pages.getLoginPage().navigateToRegistration();
     }
 
-    // Username tests
-    @When("A user registers with username: {string}")
-    public void usernameValidation(String username) {
-        System.out.println("Testing username: " + username);
+    @When("A user registers with credentials: {string}, {string}")
+    public void registrationAttempt(String username, String password) {
+        registration.register(username, password);
     }
+
     @Then("Username validation should be: {string}")
-    public void usernameValidationResult(String result) {
-        System.out.println("Expected username validation: " + result);
-    }
-
-    // Password tests
-    @When("A user registers with password: {string}")
-    public void passwordValidation(String password) {
-        System.out.println("Testing password: " + password);
+    public void validateUsername(String expected) {
+        if (expected.equalsIgnoreCase("valid")) {
+            assertEquals("Account created successfully", registration.getAlertText());
+        } else {
+            assertEquals("Invalid username", registration.getAlertText());
+        }
+        registration.clearAlertBox();
     }
 
     @Then("Password validation should be: {string}")
-    public void passwordValidationResult(String result) {
-        System.out.println("Expected password validation: " + result);
+    public void validatePassword(String expected) {
+        if (expected.equalsIgnoreCase("valid")) {
+            assertEquals("Account created successfully", registration.getAlertText());
+        } else {
+            assertEquals("Invalid password", registration.getAlertText());
+        }
+        registration.clearAlertBox();
     }
 }

@@ -1,83 +1,77 @@
+@UserRequirements
 Feature: User Registration
   Background:
-    Given The registration system is available
+    Given The navigates to the registration page
 
-  # UID1 - Usernames must be unique
+  # Usernames must be unique
+  @UID1
   Scenario Outline: Validate username uniqueness
-    When A user registers with username: "<username>"
+    When A user registers with credentials: "<username>", "<password>"
     Then Username validation should be: "<result>"
     Examples:
-    | username | result |
-    | username01 | valid |
-    | Batman     | invalid    |
+    | username | password | result |
+    | username01 | Password01 | valid |
+    | Batman     | Password02 | invalid |
+    | Superman   | Password22 | invalid |
 
-  # UID2 - Username length
+  # Username length
+  @UID2
   Scenario Outline: Validate username length
-    When A user registers with username: "<username>"
+    When A user registers with credentials: "<username>", "<password>"
     Then Username validation should be: "<result>"
     Examples:
-    | username | result |
-    | Ab3_- | valid |
-    | Ab3_-0000000000000000000000000 | valid |
-    | Ab3_ | invalid |
-    | Ab3_-000000000000000000000000000 | invalid |
+    | username | password | result |
+    | Ab3_- | Password03  | valid |
+    | Ab3_-0000000000000000000000000 | Password04 | valid |
+    | Ab3_ | Password05 | invalid |
+    | Ab3_-000000000000000000000000000 | Password06 | invalid |
 
-  # UID3 - Password length
+  # Password length
+  @UID3
   Scenario Outline: Validate password length
-    When A user registers with password: "<password>"
+    When A user registers with credentials: "<username>", "<password>"
     Then Password validation should be: "<result>"
     Examples:
-    | password | result |
-    | Pass0 | valid |
-    | Password-_00000000000000000000 | valid |
-    | Pas0 | invalid |
-    | Password00000000000000000000000 | invalid |
+    | username | password | result |
+    | User1    | Pass0 | valid |
+    | User2    | Password-_00000000000000000000 | valid |
+    | User3    | Pas0 | invalid |
+    | User4    | Password00000000000000000000000 | invalid |
 
   # UID4 - Username must start with a letter
+  @UID4
   Scenario Outline: Validate username starts with a letter
-    When A user registers with username: "<username>"
+    When A user registers with credentials: "<username>", "<password>"
     Then Username validation should be: "<result>"
     Examples:
-    | username | result |
-    # | username | valid | #This line is redundant (line 20)
-    | _InvalidUsername | invalid |
-    | 1InvalidUsername | invalid |
+    | username | password | result |
+    | _InvalidUsername | Password07 | invalid |
+    | 1InvalidUsername | Password08 | invalid |
 
   # UID5 - Password must start with a letter
+  @UID5
   Scenario Outline: Validate password starts with a letter
-    When A user registers with password: "<password>"
+    When A user registers with credentials: "<username>", "<password>"
     Then Password validation should be: "<result>"
     Examples:
-    | password | result |
-    # | Password-_00000000000000000000 | valid | #This line is redundant (line 31)
-    | _password | invalid |
-    | 1password | invalid |
+    | username | password | result |
+    | User5    | _password | invalid |
+    | User6    | 1password | invalid |
 
   # UID6 - Username supports uppercase, lowercase, numeric, dashes, and underscores
-  Scenario Outline: Validate allowed username characters
-    When A user registers with username: "<username>"
-    Then Username validation should be: "<result>"
-    Examples:
-    | username | result |
-    # | Ab3_-    | valid  | #This line is redundant (line 20)
-    | Username% | invalid |
+  @UID6
+  Scenario: Validate allowed username characters
+    When A user registers with credentials: "Username%", "Password09"
+    Then Username validation should be: "invalid"
 
   # UID7 - Password must contain lowercase, uppercase, and numeric characters
+  @UID7 @UID8
   Scenario Outline: Validate password requirements
-    When A user registers with password: "<password>"
+    When A user registers with credentials: "<username>", "<password>"
     Then Password validation should be: "<result>"
     Examples:
-    | password | result |
-    # | Password-_00000000000000000000 | valid | #This line is redundant (line 32)
-    | Password-_0% | invalid |
-    | password | invalid |
-
-  # UID8 - Passwords should support dashes and underscores
-  # This scenario seems redundant
-  Scenario Outline: Validate dashes and underscores are allowed
-    When A user registers with password: "<password>"
-    Then Password validation should be: "<result>"
-    Examples:
-    | password | result |
-    # | Password-_00000000000000000000 | valid | #This line is redundant (line 32)
-    # Sad path really isn't necessary since we're only checking if those characters are supported
+    | username | password | result |
+    | User7    | Password-_0% | invalid |
+    | User8    | Password | invalid |
+    | User9    | PASSW0RD | invalid |
+    | User10   | passw0rd | invalid |

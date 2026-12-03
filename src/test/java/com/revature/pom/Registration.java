@@ -1,56 +1,67 @@
 package com.revature.pom;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+
 import org.openqa.selenium.Alert;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class Registration {
+    // Initializing driver and alert object
     private WebDriver driver;
+    private Alert alert;
 
-    public void openRegistrationPage() {
-        driver.get("http://localhost:8080/register");
+    @FindBy(id = "usernameInput")
+    private WebElement usernameInput;
+    @FindBy(id = "passwordInput")
+    private WebElement passwordInput;
+    @FindBy(css = "form#loginForm input[type='submit']")
+    private WebElement submitButton;
+    @FindBy(linkText = "login")
+    private WebElement loginLink;
+
+    /**
+     * Constructor to initialize the driver
+     * @param driver the WebDriver used by the entire test suite
+     */
+    public Registration(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
     }
 
-    //page elements
-    private By usernameField =  By.id("usernameInput");
-    private By passwordField = By.id("passwordInput");
-    private By registration  =  By.cssSelector("input[type='submit'][value='Create']");
+    private void enterUsername(String username) { usernameInput.sendKeys(username);}
+    private void enterPassword(String password) { passwordInput.sendKeys(password);}
+    private void clickSubmit() { submitButton.click();}
 
-
-    public Registration(WebDriver driver ){
-        this.driver =  driver;
+    /**
+     * Method to simulate a registration attempt
+     * @param username the username to be entered
+     * @param password the password to be entered
+     */
+    public void register(String username, String password) {
+        enterUsername(username);
+        enterPassword(password);
+        clickSubmit();
     }
-    public String Register(String username, String password) {
 
-        driver.findElement(usernameField).sendKeys(username);
-        driver.findElement(passwordField).sendKeys(password);
-        driver.findElement(registration).click();
-
-        try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-
-            Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-
-            String alertMessage = alert.getText();
-
-            System.out.println("ALERT DETECTED: " + alertMessage);
-
-            alert.accept();
-
-            return alertMessage;
-
-        } catch (TimeoutException e) {
-
-            System.out.println("NO ALERT DETECTED");
-            System.out.println("Current URL: " + driver.getCurrentUrl());
-            System.out.println("Page title: " + driver.getTitle());
-
-            return null;
-        }
+    /**
+     * Method to get the text shown in the alert box
+     * @return The text in the alert box
+     */
+    public String getAlertText() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        alert = wait.until(ExpectedConditions.alertIsPresent());
+        return alert.getText();
     }
+
+    /**
+     * Method to clear the alert box away
+     */
+    public void clearAlertBox() { alert.accept(); }
 }
 
 
