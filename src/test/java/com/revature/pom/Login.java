@@ -29,23 +29,31 @@ public class Login {
     @FindBy(linkText = "Create an Account")
     private WebElement registrationLink;
 
-    // Constructor to initialize driver
+    /**
+     * Constructor to initialize driver
+     */
     public Login(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
     }
 
-    // Navigate to the login page
+    /**
+     * Method to navigate to the login page
+     */
     public void openLoginPage() {
         driver.get(LOGIN_URL);
     }
 
-    // Navigate to the planetarium page without logging in
+    /**
+     * Method to navigate to the planetarium page without logging in
+     */
     public void unauthorizedNavigateToPlanetarium() {
         driver.get(LOGIN_URL + "/planetarium");
     }
 
-    // Navigate to the registration page
+    /**
+     * Method to navigate to the registration page
+     */
     public void navigateToRegistration() {
         registrationLink.click();
     }
@@ -60,26 +68,32 @@ public class Login {
     private void clickSubmit() {
         submitButton.click();
     }
+
+    /**
+     * Method to attempt a login
+     * @param username the username to input
+     * @param password the password to input
+     */
     public void login(String username, String password) {
         this.enterUsername(username);
         this.enterPassword(password);
         this.clickSubmit();
     }
 
-    // Getting the text from alert box (when invalid credentials are entered)
+    /**
+     * Getting the text from alert box (when invalid credentials are entered)
+     * @return Returns the text inside the alert box
+     */
     public String getAlertText() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         alert = wait.until(ExpectedConditions.alertIsPresent());
         return alert.getText();
     }
 
-    // Closing the alert box (when invalid credentials are entered)
+    /**
+     * Closing the alert box (when invalid credentials are entered)
+     */
     public void clearAlertBox() {
         alert.accept();
-    }
-
-    // Logging out (probably should be in the Home POM class)
-    public void logout() {
-        driver.findElement(By.id("logoutButton")).click();
     }
 }
