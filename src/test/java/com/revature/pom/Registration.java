@@ -12,7 +12,7 @@ import java.time.Duration;
 
 public class Registration {
     // Initializing driver and alert object
-    private WebDriver driver;
+    private final WebDriver driver;
     private Alert alert;
 
     @FindBy(id = "usernameInput")
@@ -21,8 +21,6 @@ public class Registration {
     private WebElement passwordInput;
     @FindBy(css = "form#loginForm input[type='submit']")
     private WebElement submitButton;
-    @FindBy(linkText = "login")
-    private WebElement loginLink;
 
     /**
      * Constructor to initialize the driver

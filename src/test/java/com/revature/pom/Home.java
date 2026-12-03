@@ -14,10 +14,8 @@ import java.util.List;
 public class Home {
     // Initializing objects
     private final WebDriver driver;
-    private Alert alert;
     private Select select = null; // Used for selection a value in the dropdown
     private String dropdownStatus; // Used to keep track of the value of the dropdown
-    private File uploadFile;
     private boolean alertStatus; // Used to keep track if submission was successful
 
     // Fetching preloaded elements
@@ -82,22 +80,6 @@ public class Home {
         } catch (TimeoutException e) {
             alertStatus = false; // No alert appeared
         }
-    }
-
-    /**
-     * Helper method to determine what is dropdown is selected
-     * @return Returns true if planet is selected
-     */
-    public boolean isPlanetSelected() {
-        return dropdownStatus.equalsIgnoreCase("planet");
-    }
-
-    /**
-     * Helper method to determine what is dropdown is selected
-     * @return Returns true if planet is selected
-     */
-    public boolean isMoonSelected() {
-        return dropdownStatus.equalsIgnoreCase("moon");
     }
 
     /**

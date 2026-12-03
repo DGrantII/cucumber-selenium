@@ -13,7 +13,7 @@ import java.time.Duration;
 
 public class Login {
     // Initializing driver and alert object
-    private WebDriver driver;
+    private final WebDriver driver;
     private Alert alert;
 
     // Setting base URL
