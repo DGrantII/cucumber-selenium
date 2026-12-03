@@ -221,5 +221,15 @@ public class Home {
         }
         return "-1";
     }
+
+    /**
+     * Method to check if password appears in plain text
+     * @return Returns true if password was found in DOM; false otherwise
+     */
+    public boolean isPlainTextPasswordInDOM(String password) {
+        String xpath = "//*[contains(text(), '" + password + "')]";
+        List<WebElement> check = driver.findElements(By.xpath(xpath));
+        return !check.isEmpty();
+    }
 }
 

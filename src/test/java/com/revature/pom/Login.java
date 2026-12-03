@@ -96,4 +96,8 @@ public class Login {
     public void clearAlertBox() {
         alert.accept();
     }
+
+    public boolean isFormDisplayed() {
+        return !driver.findElements(By.id("loginForm")).isEmpty();
+    }
 }
