@@ -1,88 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Cucumber" time="72.366" tests="59" skipped="0" failures="4" errors="0" timestamp="2026-12-03T21:53:01.996058200Z">
-<testcase classname="Moon requirements in the browser" name="#1.1" time="1.94">
+<testsuite name="Cucumber" time="85.293" tests="59" skipped="0" failures="4" errors="0" timestamp="2026-12-05T16:06:54.069608500Z">
+<testcase classname="Moon requirements in the browser" name="#1.1" time="2.437">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "M"..................................................passed
 Then "M" should be "valid"..................................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.2" time="2.026">
+<testcase classname="Moon requirements in the browser" name="#1.2" time="2.307">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Moon0000000000000000000000000"......................passed
 Then "Moon0000000000000000000000000" should be "valid"......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.3" time="1.15">
+<testcase classname="Moon requirements in the browser" name="#1.3" time="1.11">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon ""...................................................passed
 Then "" should be "invalid".................................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.4" time="1.177">
+<testcase classname="Moon requirements in the browser" name="#1.4" time="1.181">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Moon000000000000000000000000000"....................passed
 Then "Moon000000000000000000000000000" should be "invalid"..................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.5" time="2.019">
+<testcase classname="Moon requirements in the browser" name="#1.5" time="1.712">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Moon-_ 2"...........................................passed
 Then "Moon-_ 2" should be "valid"...........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.6" time="0.89">
+<testcase classname="Moon requirements in the browser" name="#1.6" time="0.673">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Moon-_ 2%"..........................................passed
 Then "Moon-_ 2%" should be "invalid"........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.7" time="1.405">
+<testcase classname="Moon requirements in the browser" name="#1.7" time="1.669">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Luna"...............................................passed
 Then "Luna" should be "invalid".............................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.8" time="1.543">
+<testcase classname="Moon requirements in the browser" name="#1.8" time="0.987">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Titan"..............................................passed
 Then "Titan" should be "invalid"............................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="#1.9" time="1.482">
+<testcase classname="Moon requirements in the browser" name="#1.9" time="1.428">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Moon-_ 2"...........................................passed
 Then "Moon-_ 2" should be "invalid".........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Validating moon names belong to their creator - #1.1" time="0.731">
+<testcase classname="Moon requirements in the browser" name="Validating moon names belong to their creator - #1.1" time="0.378">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 Then The planets and moons should have 'owner' ID: "1"......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Validating moon names belong to their creator - #1.2" time="0.705">
+<testcase classname="Moon requirements in the browser" name="Validating moon names belong to their creator - #1.2" time="0.887">
 <system-out><![CDATA[
 Given User logs in using credentials: "Superman", "Iamop1938"...............passed
 Then The planets and moons should have 'owner' ID: "2"......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Moon image formats - #1.1" time="1.932">
+<testcase classname="Moon requirements in the browser" name="Moon image formats - #1.1" time="2.281">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "JPG Moon" with image "C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\JPG-Moon.jpg"..passed
 Then "JPG Moon" should be "valid"...........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Moon image formats - #1.2" time="2.014">
+<testcase classname="Moon requirements in the browser" name="Moon image formats - #1.2" time="2.97">
 <failure type="org.opentest4j.AssertionFailedError" message="expected: &lt;true&gt; but was: &lt;false&gt;">
 <![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:190)
@@ -96,14 +96,14 @@ When User submits moon "PNG Moon" with image "C:\Users\dj409\OneDrive\Desktop\cu
 Then "PNG Moon" should be "valid"...........................................failed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Moon image formats - #1.3" time="2.032">
+<testcase classname="Moon requirements in the browser" name="Moon image formats - #1.3" time="1.703">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "GIF Moon" with image "C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\GIF-Moon.gif"..passed
 Then "GIF Moon" should be "invalid".........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Validating moon deletion - #1.1" time="3.133">
+<testcase classname="Moon requirements in the browser" name="Validating moon deletion - #1.1" time="3.54">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Test Moon"..........................................passed
@@ -111,7 +111,7 @@ When User deletes moon "Test Moon"..........................................pass
 Then Deletion of "Test Moon" should be "valid"..............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Validating moon deletion - #1.2" time="2.586">
+<testcase classname="Moon requirements in the browser" name="Validating moon deletion - #1.2" time="2.566">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits moon "Test Moon"..........................................passed
@@ -119,7 +119,7 @@ When User deletes moon "Bad Moon"...........................................pass
 Then Deletion of "Bad Moon" should be "invalid".............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon requirements in the browser" name="Validating moon deletion when planet is deleted" time="3.196">
+<testcase classname="Moon requirements in the browser" name="Validating moon deletion when planet is deleted" time="3.651">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Sample Planet"....................................passed
@@ -128,89 +128,89 @@ When User deletes planet "Sample Planet"....................................pass
 Then Deletion of "Sample Moon" should be "valid"............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.1" time="1.847">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.1" time="2.159">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "p"................................................passed
 Then "p" should be "valid"..................................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.2" time="1.861">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.2" time="2.105">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Planet00000000000000000000000"....................passed
 Then "Planet00000000000000000000000" should be "valid"......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.3" time="0.787">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.3" time="1.0">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "".................................................passed
 Then "" should be "invalid".................................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.4" time="0.929">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.4" time="1.005">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Planet0000000000000000000000000"..................passed
 Then "Planet0000000000000000000000000" should be "invalid"..................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.5" time="1.904">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.5" time="2.137">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Planet_- 2".......................................passed
 Then "Planet_- 2" should be "valid".........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.6" time="0.789">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.6" time="1.256">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Planet_- 2%"......................................passed
 Then "Planet_- 2%" should be "invalid"......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.7" time="1.299">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.7" time="1.764">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Earth"............................................passed
 Then "Earth" should be "invalid"............................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.8" time="1.285">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.8" time="0.776">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Mars".............................................passed
 Then "Mars" should be "invalid".............................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.9" time="1.311">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.9" time="0.765">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Planet_- 2".......................................passed
 Then "Planet_- 2" should be "invalid".......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Validating planet names belong to their creator - #1.1" time="0.766">
+<testcase classname="Planet requirements in the browser" name="Validating planet names belong to their creator - #1.1" time="1.04">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 Then The planets and moons should have 'owner' ID: "1"......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Validating planet names belong to their creator - #1.2" time="0.716">
+<testcase classname="Planet requirements in the browser" name="Validating planet names belong to their creator - #1.2" time="0.887">
 <system-out><![CDATA[
 Given User logs in using credentials: "Superman", "Iamop1938"...............passed
 Then The planets and moons should have 'owner' ID: "2"......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.1" time="1.864">
+<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.1" time="2.044">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "JPG Planet" with image "C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\JPG-Planet.jpg"..passed
 Then "JPG Planet" should be "valid".........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.2" time="1.88">
+<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.2" time="4.165">
 <failure type="org.opentest4j.AssertionFailedError" message="expected: &lt;true&gt; but was: &lt;false&gt;">
 <![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:190)
@@ -224,14 +224,14 @@ When User submits planet "PNG Planet" with image "C:\Users\dj409\OneDrive\Deskto
 Then "PNG Planet" should be "valid".........................................failed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.3" time="1.903">
+<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.3" time="2.054">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "GIF Planet" with image "C:\Users\dj409\OneDrive\Desktop\cucumber-selenium\images\GIF-Planet.gif"..passed
 Then "GIF Planet" should be "invalid".......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Validating planet deletion - #1.1" time="3.086">
+<testcase classname="Planet requirements in the browser" name="Validating planet deletion - #1.1" time="3.212">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Test Planet"......................................passed
@@ -239,7 +239,7 @@ When User deletes planet "Test Planet"......................................pass
 Then Deletion of "Test Planet" should be "valid"............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Validating planet deletion - #1.2" time="2.478">
+<testcase classname="Planet requirements in the browser" name="Validating planet deletion - #1.2" time="2.871">
 <system-out><![CDATA[
 Given User logs in using credentials: "Batman", "Iamthenight1939"...........passed
 When User submits planet "Test Planet"......................................passed
@@ -247,28 +247,28 @@ When User deletes planet "Bad Planet".......................................pass
 Then Deletion of "Bad Planet" should be "invalid"...........................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username uniqueness - #1.1" time="0.707">
+<testcase classname="User Registration" name="Validate username uniqueness - #1.1" time="0.914">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "username01", "Password01"..........passed
 Then Username validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username uniqueness - #1.2" time="2.265">
+<testcase classname="User Registration" name="Validate username uniqueness - #1.2" time="3.096">
 <failure type="org.openqa.selenium.TimeoutException" message="Expected condition failed: waiting for alert to be present
 (tried for 2 seconds with 500 milliseconds interval)
 Build info: version: '4.54.0', revision: 'f37502c'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.13'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.91, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49304}, goog:processID: 13672, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49304/devtoo..., se:cdpVersion: 158.0.8127.91, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: b42e5a3fe1593a1035fa0ac96e4a328f">
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50287}, goog:processID: 924, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50287/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f09b5851035e38af53fd6fa1264df3af">
 <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for alert to be present
 (tried for 2 seconds with 500 milliseconds interval)
 Build info: version: '4.54.0', revision: 'f37502c'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.13'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.91, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49304}, goog:processID: 13672, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49304/devtoo..., se:cdpVersion: 158.0.8127.91, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: b42e5a3fe1593a1035fa0ac96e4a328f
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50287}, goog:processID: 924, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50287/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f09b5851035e38af53fd6fa1264df3af
 	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
 	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
 	at com.revature.pom.Registration.getAlertText(Registration.java:55)
@@ -282,21 +282,21 @@ When A user registers with credentials: "Batman", "Password02"..............pass
 Then Username validation should be: "invalid"...............................failed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username uniqueness - #1.3" time="2.272">
+<testcase classname="User Registration" name="Validate username uniqueness - #1.3" time="4.244">
 <failure type="org.openqa.selenium.TimeoutException" message="Expected condition failed: waiting for alert to be present
 (tried for 2 seconds with 500 milliseconds interval)
 Build info: version: '4.54.0', revision: 'f37502c'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.13'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.91, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49304}, goog:processID: 13672, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49304/devtoo..., se:cdpVersion: 158.0.8127.91, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: b42e5a3fe1593a1035fa0ac96e4a328f">
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50287}, goog:processID: 924, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50287/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f09b5851035e38af53fd6fa1264df3af">
 <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for alert to be present
 (tried for 2 seconds with 500 milliseconds interval)
 Build info: version: '4.54.0', revision: 'f37502c'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.13'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.91, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49304}, goog:processID: 13672, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49304/devtoo..., se:cdpVersion: 158.0.8127.91, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: b42e5a3fe1593a1035fa0ac96e4a328f
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\dj409\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50287}, goog:processID: 924, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50287/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f09b5851035e38af53fd6fa1264df3af
 	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
 	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
 	at com.revature.pom.Registration.getAlertText(Registration.java:55)
@@ -310,161 +310,161 @@ When A user registers with credentials: "Superman", "Password22"............pass
 Then Username validation should be: "invalid"...............................failed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.1" time="0.806">
+<testcase classname="User Registration" name="Validate username length - #1.1" time="0.845">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "Ab3_-", "Password03"...............passed
 Then Username validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.2" time="0.747">
+<testcase classname="User Registration" name="Validate username length - #1.2" time="0.875">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "Ab3_-0000000000000000000000000", "Password04"..passed
 Then Username validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.3" time="0.217">
+<testcase classname="User Registration" name="Validate username length - #1.3" time="0.32">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "Ab3_", "Password05"................passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.4" time="0.222">
+<testcase classname="User Registration" name="Validate username length - #1.4" time="0.374">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "Ab3_-000000000000000000000000000", "Password06"..passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.1" time="0.708">
+<testcase classname="User Registration" name="Validate password length - #1.1" time="0.82">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User1", "Pass0"....................passed
 Then Password validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.2" time="0.747">
+<testcase classname="User Registration" name="Validate password length - #1.2" time="0.952">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User2", "Password-_00000000000000000000"..passed
 Then Password validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.3" time="0.216">
+<testcase classname="User Registration" name="Validate password length - #1.3" time="0.351">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User3", "Pas0".....................passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.4" time="0.22">
+<testcase classname="User Registration" name="Validate password length - #1.4" time="0.322">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User4", "Password00000000000000000000000"..passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username starts with a letter - #1.1" time="0.208">
+<testcase classname="User Registration" name="Validate username starts with a letter - #1.1" time="0.326">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "_InvalidUsername", "Password07"....passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username starts with a letter - #1.2" time="0.209">
+<testcase classname="User Registration" name="Validate username starts with a letter - #1.2" time="0.378">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "1InvalidUsername", "Password08"....passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password starts with a letter - #1.1" time="0.207">
+<testcase classname="User Registration" name="Validate password starts with a letter - #1.1" time="0.43">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User5", "_password"................passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password starts with a letter - #1.2" time="0.198">
+<testcase classname="User Registration" name="Validate password starts with a letter - #1.2" time="0.359">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User6", "1password"................passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate allowed username characters" time="0.189">
+<testcase classname="User Registration" name="Validate allowed username characters" time="0.372">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "Username%", "Password09"...........passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.1" time="0.183">
+<testcase classname="User Registration" name="Validate password requirements - #1.1" time="0.305">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User7", "Password-_0%".............passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.2" time="0.173">
+<testcase classname="User Registration" name="Validate password requirements - #1.2" time="0.328">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User8", "Password".................passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.3" time="0.228">
+<testcase classname="User Registration" name="Validate password requirements - #1.3" time="0.3">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User9", "PASSW0RD".................passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.4" time="0.287">
+<testcase classname="User Registration" name="Validate password requirements - #1.4" time="0.309">
 <system-out><![CDATA[
 Given The navigates to the registration page................................passed
 When A user registers with credentials: "User10", "passw0rd"................passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Passwords should never be visible in plain text - #1.1" time="2.8">
+<testcase classname="Security Tests" name="Passwords should never be visible in plain text - #1.1" time="2.935">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Batman", "Iamthenight1939".........passed
 Then The password should not be visible in the DOM: "Iamthenight1939".......passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.1" time="0.347">
+<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.1" time="0.637">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Batman", "Iamthenight1939".........passed
 Then Other user resources should not be visible: "Mars".....................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.2" time="0.304">
+<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.2" time="0.488">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Superman", "Iamop1938".............passed
 Then Other user resources should not be visible: "Earth"....................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Only logged in Users should be able to access the Planetarium home page" time="0.079">
+<testcase classname="Security Tests" name="Only logged in Users should be able to access the Planetarium home page" time="0.161">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user attempts to access planetarium without logging in.............passed
 Then Login page should be displayed.........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.1" time="0.647">
+<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.1" time="0.786">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Matban", "Iamthenight1939".........passed
 Then The user should still be on the login page.............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.2" time="0.641">
+<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.2" time="0.291">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Batman", "Iamthekite1939"..........passed
