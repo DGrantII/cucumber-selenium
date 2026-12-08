@@ -16,6 +16,12 @@ Feature: Moon requirements in the browser
       | Titan                           | invalid |
       | Moon-_ 2                        | invalid |
 
+  @PID2
+  Scenario: Testing whitespace moon name
+    Given User logs in using credentials: "Batman", "Iamthenight1939"
+    When User submits moon "    "
+    Then "    " should be "invalid"
+
   Scenario Outline: Validating moon names belong to their creator
     Given User logs in using credentials: "<username>", "<password>"
     Then The planets and moons should have 'owner' ID: "<id>"

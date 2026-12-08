@@ -60,9 +60,13 @@ Feature: User Registration
 
   # UID6 - Username supports uppercase, lowercase, numeric, dashes, and underscores
   @UID6
-  Scenario: Validate allowed username characters
-    When A user registers with credentials: "Username%", "Password09"
+  Scenario Outline: Validate invalid username characters
+    When A user registers with credentials: "<username>", "<password>"
     Then Username validation should be: "invalid"
+    Examples:
+    | username | password |
+    | Username% | Password09 |
+    | User Name | Password10 |
 
   # UID7 - Password must contain lowercase, uppercase, and numeric characters
   @UID7 @UID8
@@ -75,3 +79,4 @@ Feature: User Registration
     | User8    | Password | invalid |
     | User9    | PASSW0RD | invalid |
     | User10   | passw0rd | invalid |
+    | User11   | Pass Word100 | invalid |

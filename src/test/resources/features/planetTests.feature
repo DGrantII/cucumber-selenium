@@ -18,6 +18,12 @@ Feature: Planet requirements in the browser
       | Mars                            | invalid |
       | Planet_- 2                      | invalid |
 
+  @PID2
+  Scenario: Testing whitespace planet name
+    Given User logs in using credentials: "Batman", "Iamthenight1939"
+    When User submits planet "    "
+    Then "    " should be "invalid"
+
   # PID4: planets belong to their creator
   @PID4
   Scenario Outline: Validating planet names belong to their creator
