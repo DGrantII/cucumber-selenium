@@ -55,4 +55,24 @@ public class SecuritySteps {
         assertEquals("Invalid credentials", login.getAlertText());
         login.clearAlertBox();
     }
+
+    @When("User refreshes page")
+    public void user_refreshes_page() {
+        home.refreshPage();
+    }
+
+    @When("User opens new tab")
+    public void user_opens_new_tab() {
+        home.openNewHomepageTab();
+    }
+
+    @Then("Homepage and content should be displayed with username: {word}")
+    public void homepage_and_content_should_be_displayed(String username) {
+        assertAll(
+                "Asserting both page and content are displayed",
+                () -> assertTrue(home.isHomepageDisplayed()),
+                () -> assertTrue(home.isPersonalContentDisplayed(username))
+        );
+        home.closeTabAndReturn();
+    }
 }

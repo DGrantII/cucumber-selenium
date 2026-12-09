@@ -17,6 +17,8 @@ public class Home {
     private Select select = null; // Used for selection a value in the dropdown
     private String dropdownStatus; // Used to keep track of the value of the dropdown
     private boolean alertStatus; // Used to keep track if submission was successful
+    private String mainWindowHandle;
+    private String sideWindowHandle;
 
     // Fetching preloaded elements
     @FindBy(id = "logoutButton") private WebElement logoutButton;
@@ -212,6 +214,54 @@ public class Home {
         String xpath = "//*[contains(text(), '" + password + "')]";
         List<WebElement> check = driver.findElements(By.xpath(xpath));
         return !check.isEmpty();
+    }
+
+    /**
+     * Method to refresh the page
+     */
+    public void refreshPage() {
+        driver.navigate().refresh();
+        waitForPageToLoad();
+    }
+
+    /**
+     * Method to open the planetarium home page in a new tab
+     */
+    public void openNewHomepageTab() {
+        mainWindowHandle = driver.getWindowHandle();
+        driver.switchTo().newWindow(WindowType.TAB);
+        driver.get("http://localhost:8080/planetarium");
+        sideWindowHandle = driver.getWindowHandle();
+        waitForPageToLoad();
+    }
+
+    /**
+     * Method to check if the home page is displayed
+     * @return true if the homepage is displayed; false otherwise
+     */
+    public boolean isHomepageDisplayed() {
+        String title = driver.getTitle();
+        assert title != null;
+        return title.equals("Home");
+    }
+
+    /**
+     * Method to check if the dynamic content of homepage is displayed
+     * @param username The username to check for
+     * @return true if the dynamic content is found, false otherwise
+     */
+    public boolean isPersonalContentDisplayed(String username) {
+        String xpath = "//*[contains(text(), " + username + ")]";
+        List<WebElement> check = driver.findElements(By.xpath(xpath));
+        return !check.isEmpty();
+    }
+
+    public void closeTabAndReturn() {
+        if (sideWindowHandle != null) {
+            driver.close();
+            driver.switchTo().window(mainWindowHandle);
+            sideWindowHandle = null;
+        }
     }
 }
 
