@@ -19,13 +19,10 @@ import static com.revature.planetarium.utility.test.Utility.resetTestDatabase;
 
 public class PlanetRepoTests {
     // The planet class object that we will use
-    private PlanetDaoImp planet;
+    private final PlanetDaoImp planet = new PlanetDaoImp();
 
     @BeforeEach
     public void setup() {
-        // Initializing the planet class before each test
-        planet = new PlanetDaoImp();
-
         // Resetting the database
         try {
             resetTestDatabase();
@@ -60,6 +57,7 @@ public class PlanetRepoTests {
         // Test planet info
         Planet testPlanet = new Planet(planetId, planetName, ownerId);
 
+        // Asserting a SQLException is thrown and the message is correct
         SQLException exception = Assertions.assertThrows(
                 SQLException.class,
                 () -> planet.createPlanet(testPlanet)
