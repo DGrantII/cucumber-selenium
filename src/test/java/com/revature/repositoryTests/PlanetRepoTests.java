@@ -2,9 +2,12 @@ package com.revature.repositoryTests;
 
 import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.repository.planet.PlanetDaoImp;
+import com.revature.utility.Image;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -31,7 +34,61 @@ public class PlanetRepoTests {
         }
     }
 
-    // Tests for Planet Retrieval for User (TE-64)
+    // Tests for Planet Creation (TE-63)-------------------------------------------------------------------------------
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/testData/happyPlanetCreationWithoutImage.csv"}, numLinesToSkip = 1)
+    public void happyPlanetCreationWithoutImage(int planetId, String planetName, int ownerId) {
+        // Test planet info
+        Planet testPlanet = new Planet(planetId, planetName, ownerId);
+
+        try {
+            // Calling the method
+            var response = planet.createPlanet(testPlanet);
+
+            // Asserting Planet object returned inside an Optional object
+            Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
+            Assertions.assertTrue(response.isPresent(), "Expected response to contain an element");
+            Assertions.assertInstanceOf(Planet.class, response.get(), "Expected response to have a Planet inside the Optional");
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. " + e.getMessage());
+        }
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/testData/sadPlanetCreationWithoutImage.csv"}, numLinesToSkip = 1)
+    public void sadPlanetCreationWithoutImage(int planetId, String planetName, int ownerId, String message) {
+        // Test planet info
+        Planet testPlanet = new Planet(planetId, planetName, ownerId);
+
+        SQLException exception = Assertions.assertThrows(
+                SQLException.class,
+                () -> planet.createPlanet(testPlanet)
+        );
+        Assertions.assertEquals(message, exception.getMessage());
+    }
+
+    @Test
+    public void happyPlanetCreationWithImage() {
+        try {
+            // Test planet info
+            byte[] image = Image.convertImageToByteArray("JPG-Planet.jpg", "jpg");
+            Planet testPlanet = new Planet(0, "Artaria", 1, image);
+
+            // Calling the method
+            var response = planet.createPlanet(testPlanet);
+
+            // Asserting Planet object returned inside an Optional object
+            Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
+            Assertions.assertTrue(response.isPresent(), "Expected response to contain an element");
+            Assertions.assertInstanceOf(Planet.class, response.get(), "Expected response to have a Planet inside the Optional");
+        } catch (IOException e) {
+            Assertions.fail("Test Error: something went wrong inputting the image");
+        } catch (SQLException e) {
+            Assertions.fail("SQLException occurred: " + e.getMessage());
+        }
+    }
+
+    // Tests for Planet Retrieval for User (TE-64) ---------------------------------------------------------------------
     @Test
     public void happyPlanetRetrievalForUser() {
         // The id of the owner to test for
@@ -39,7 +96,7 @@ public class PlanetRepoTests {
 
         try {
             // Calling the method
-            List<Planet> response = planet.readPlanetsByOwner(OWNER_ID);
+            var response = planet.readPlanetsByOwner(OWNER_ID);
 
             // Asserting Planet objects returned inside a List object
             Assertions.assertInstanceOf(List.class, response, "Expected response to be a List");
@@ -56,7 +113,7 @@ public class PlanetRepoTests {
 
         try {
             // Calling the method to test
-            List<Planet> response = planet.readPlanetsByOwner(OWNER_ID);
+            var response = planet.readPlanetsByOwner(OWNER_ID);
 
             // Asserting an empty List object is returned
             Assertions.assertInstanceOf(List.class, response, "Expected response to be a List");
@@ -66,7 +123,7 @@ public class PlanetRepoTests {
         }
     }
 
-    // Tests for Planet retrieval by name
+    // Tests for Planet retrieval by name (TE-65)-----------------------------------------------------------------------
     @Test
     public void happyPlanetRetrievalByName() {
         // The name to test for
@@ -74,7 +131,7 @@ public class PlanetRepoTests {
 
         try {
             // Calling the method to test
-            Optional<Planet> response = planet.readPlanet(PLANET_NAME);
+            var response = planet.readPlanet(PLANET_NAME);
 
             // Asserting an Optional object containing a Planet is returned
             Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
@@ -91,11 +148,44 @@ public class PlanetRepoTests {
 
         try {
             // Calling the method to test
-            Optional<?> response = planet.readPlanet(PLANET_NAME);
+            var response = planet.readPlanet(PLANET_NAME);
 
             // Asserting an empty Optional object is returned
             Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
             Assertions.assertTrue(response.isEmpty(), "Expected response to be empty");
+        } catch (SQLException e) {
+            Assertions.fail("SQLException occurred. " + e.getMessage());
+        }
+    }
+
+    // Tests for Planet deletion (TE-66)--------------------------------------------------------------------------------
+    @Test
+    public void happyPlanetDeletion() {
+        // The name to test for
+        final String PLANET_NAME = "Earth";
+
+        try {
+            // Calling the method to test
+            var response = planet.deletePlanet(PLANET_NAME);
+
+            // Asserting the response is true
+            Assertions.assertTrue(response);
+        } catch (SQLException e) {
+            Assertions.fail("SQLException occurred. " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void sadPlanetDeletion() {
+        // The name to test for
+        final String PLANET_NAME = "Cybertron";
+
+        try {
+            // Calling the method to test
+            var response = planet.deletePlanet(PLANET_NAME);
+
+            // Asserting the response is false
+            Assertions.assertFalse(response);
         } catch (SQLException e) {
             Assertions.fail("SQLException occurred. " + e.getMessage());
         }

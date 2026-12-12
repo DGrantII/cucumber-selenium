@@ -1,0 +1,6 @@
+planetId,planetName,ownerId,message
+0,,1,[SQLITE_CONSTRAINT_NOTNULL] A NOT NULL constraint failed (NOT NULL constraint failed: planets.name)
+0,Planet0000000000000000000000000,1,[SQLITE_CONSTRAINT_CHECK] A CHECK constraint failed (CHECK constraint failed: name_length_check)
+0,Planet_- 2%,1,[SQLITE_CONSTRAINT_CHECK] A CHECK constraint failed (CHECK constraint failed: name_character_check)
+0,Mars,1,[SQLITE_CONSTRAINT_UNIQUE] A UNIQUE constraint failed (UNIQUE constraint failed: planets.name)
+0,Andor,10020,[SQLITE_CONSTRAINT_FOREIGNKEY] A foreign key constraint failed (FOREIGN KEY constraint failed)
