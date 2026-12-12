@@ -62,6 +62,14 @@
             <version>4.54.0</version>
         </dependency>
 
+        <!-- Source: https://mvnrepository.com/artifact/org.mockito/mockito-core -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.25.0</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Dependencies for the Planetarium source code -->
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -84,4 +92,23 @@
             <version>2.13.4</version>
         </dependency>
     </dependencies>
+
+    <!-- Build plugins B -->
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+
+        </plugins>
+    </build>
 </project>
