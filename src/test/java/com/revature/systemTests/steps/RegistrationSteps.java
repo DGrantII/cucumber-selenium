@@ -1,8 +1,8 @@
-package com.revature.steps;
+package com.revature.systemTests.steps;
 
-import static com.revature.hooks.Hooks.*;
+import static com.revature.systemTests.hooks.Hooks.*;
 
-import com.revature.pom.Registration;
+import com.revature.systemTests.pom.Registration;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
