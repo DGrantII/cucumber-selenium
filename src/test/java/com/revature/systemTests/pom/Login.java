@@ -48,7 +48,7 @@ public class Login {
      * Method to navigate to the planetarium page without logging in
      */
     public void unauthorizedNavigateToPlanetarium() {
-        driver.get(LOGIN_URL + "/planetarium");
+        driver.get(LOGIN_URL + "/com/revature/planetarium");
     }
 
     /**
