@@ -27,7 +27,7 @@ public class Image {
             byte[] array = convertImageToByteArray("JPG-Planet.jpg", "jpg");
             System.out.println(Arrays.toString(array));
         } catch (IOException e) {
-            System.out.println(e.toString());
+            System.out.println(e.getMessage());
         }
     }
 }
