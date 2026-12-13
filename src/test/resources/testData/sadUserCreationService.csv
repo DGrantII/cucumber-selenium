@@ -1,0 +1,15 @@
+id,username,password,errorMessage
+0,,DefaultPassw0rd,Invalid username
+0,Batman,DefaultPassw0rd,Invalid username
+0,Ab3_,DefaultPassw0rd,Invalid username
+0,Ab3_-000000000000000000000000000,DefaultPassw0rd,Invalid username
+0,_InvalidUsername,DefaultPassw0rd,Invalid username
+0,InvalidUsern@me,DefaultPassw0rd,Invalid username
+0,DefaultUsername,,Invalid password
+0,DefaultUsername,Pas0,Invalid password
+0,DefaultUsername,Password00000000000000000000000,Invalid password
+0,DefaultUsername,PASSW0RD,Invalid password
+0,DefaultUsername,passw0rd,Invalid password
+0,DefaultUsername,Password,Invalid password
+0,DefaultUsername,1Passw0rd,Invalid password
+0,DefaultUsername,Passw0rd%,Invalid password
