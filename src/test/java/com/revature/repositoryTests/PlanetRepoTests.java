@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.CsvFileSource;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,10 +43,12 @@ public class PlanetRepoTests {
             // Calling the method
             var response = planet.createPlanet(testPlanet);
 
-            // Asserting Planet object returned inside an Optional object
+            // Asserting Planet object with assigned planetId returned inside an Optional object
             Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
             Assertions.assertTrue(response.isPresent(), "Expected response to contain an element");
-            Assertions.assertInstanceOf(Planet.class, response.get(), "Expected response to have a Planet inside the Optional");
+            var element = response.get();
+            Assertions.assertInstanceOf(Planet.class, element, "Expected response to have a Planet inside the Optional");
+            Assertions.assertTrue(element.getPlanetId() > 0, "Expected planetId to be > 0");
         } catch (SQLException e) {
             Assertions.fail("A SQLException occurred. " + e.getMessage());
         }
@@ -70,15 +73,17 @@ public class PlanetRepoTests {
         try {
             // Test planet info
             byte[] image = Image.convertImageToByteArray("JPG-Planet.jpg", "jpg");
-            Planet testPlanet = new Planet(0, "Artaria", 1, image);
+            Planet testPlanet = new Planet(0, "Alderaan", 1, image);
 
             // Calling the method
             var response = planet.createPlanet(testPlanet);
 
-            // Asserting Planet object returned inside an Optional object
+            // Asserting Planet object with assigned planetId returned inside an Optional object
             Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
             Assertions.assertTrue(response.isPresent(), "Expected response to contain an element");
-            Assertions.assertInstanceOf(Planet.class, response.get(), "Expected response to have a Planet inside the Optional");
+            var element = response.get();
+            Assertions.assertInstanceOf(Planet.class, element, "Expected response to have a Planet inside the Optional");
+            Assertions.assertTrue(element.getPlanetId() > 0, "Expected planetId to be > 0");
         } catch (IOException e) {
             Assertions.fail("Test Error: something went wrong inputting the image");
         } catch (SQLException e) {
@@ -96,8 +101,8 @@ public class PlanetRepoTests {
             // Calling the method
             var response = planet.readPlanetsByOwner(OWNER_ID);
 
-            // Asserting Planet objects returned inside a List object
-            Assertions.assertInstanceOf(List.class, response, "Expected response to be a List");
+            // Asserting Planet objects returned inside a ArrayList object
+            Assertions.assertInstanceOf(ArrayList.class, response, "Expected response to be a ArrayList");
             Assertions.assertFalse(response.isEmpty(), "Expected response to have at least one item");
             Assertions.assertInstanceOf(Planet.class, response.getFirst(), "Expected response to have Planet items");
         } catch (SQLException e) {
@@ -142,7 +147,7 @@ public class PlanetRepoTests {
     @Test
     public void sadPlanetRetrievalByName() {
         // The name to test for
-        final String PLANET_NAME = "Nidavellir";
+        final String PLANET_NAME = "Arrakis";
 
         try {
             // Calling the method to test
