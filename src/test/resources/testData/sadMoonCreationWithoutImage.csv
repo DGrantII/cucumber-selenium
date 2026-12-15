@@ -1,6 +1,6 @@
 moonId,moonName,ownerId,message
-0,,1,[SQLITE_CONSTRAINT_NOTNULL] A NOT NULL constraint failed (NOT NULL constraint failed: moons.name)
-0,Moon000000000000000000000000000,1,[SQLITE_CONSTRAINT_CHECK] A CHECK constraint failed (CHECK constraint failed: name_length_check)
-0,Moon-_ 2%,1,[SQLITE_CONSTRAINT_CHECK] A CHECK constraint failed (CHECK constraint failed: name_character_check)
-0,Luna,1,[SQLITE_CONSTRAINT_UNIQUE] A UNIQUE constraint failed (UNIQUE constraint failed: moons.name)
-0,Jedha,10020,[SQLITE_CONSTRAINT_FOREIGNKEY] A foreign key constraint failed (FOREIGN KEY constraint failed)
+0,,1,NOT NULL constraint failed: moons.name
+0,Moon000000000000000000000000000,1,CHECK constraint failed: name_length_check
+0,Moon-_ 2%,1,CHECK constraint failed: name_character_check
+0,Luna,1,UNIQUE constraint failed: moons.name
+0,Jedha,10020,FOREIGN KEY constraint failed

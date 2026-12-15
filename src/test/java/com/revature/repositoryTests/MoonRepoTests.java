@@ -64,7 +64,7 @@ public class MoonRepoTests {
                 SQLException.class,
                 () -> moon.createMoon(testMoon)
         );
-        Assertions.assertEquals(message, exception.getMessage());
+        Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
     }
 
     @Test

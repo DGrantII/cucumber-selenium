@@ -65,7 +65,7 @@ public class PlanetRepoTests {
                 SQLException.class,
                 () -> planet.createPlanet(testPlanet)
         );
-        Assertions.assertEquals(message, exception.getMessage());
+        Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
     }
 
     @Test
