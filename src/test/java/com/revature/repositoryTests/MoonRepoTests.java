@@ -67,12 +67,13 @@ public class MoonRepoTests {
         Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
     }
 
-    @Test
-    public void happyPlanetCreationWithImage() {
+    @ParameterizedTest
+    @CsvFileSource(resources = "/testData/happyMoonCreationWithImage.csv", numLinesToSkip = 1)
+    public void happyPlanetCreationWithImage(int moonId, String moonName, int ownerId, String filename, String type) {
         try {
             // Test moon info
-            byte[] image = Image.convertImageToByteArray("JPG-Moon.jpg", "jpg");
-            Moon testMoon = new Moon(0, "Yavin 4", 1, image);
+            byte[] image = Image.convertImageToByteArray(filename, type);
+            Moon testMoon = new Moon(moonId, moonName, ownerId, image);
 
             // Calling the method
             var response = moon.createMoon(testMoon);
@@ -87,6 +88,24 @@ public class MoonRepoTests {
             Assertions.fail("Test Error: something went wrong inputting the image");
         } catch (SQLException e) {
             Assertions.fail("SQLException occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void sadMoonCreationWithImage() {
+        try {
+            // Test planet info
+            byte[] image = Image.convertImageToByteArray("GIF-Moon.gif", "gif");
+            Moon testMoon = new Moon(0, "Andor", 1, image);
+
+            // Asserting a SQLException is thrown and the message is correct
+            SQLException exception = Assertions.assertThrows(
+                    SQLException.class,
+                    () -> moon.createMoon(testMoon)
+            );
+            Assertions.assertTrue(exception.getMessage().contains("CHECK constraint failed: image_type_check"), "Expected SQL error message to contain match");
+        } catch (IOException e) {
+            Assertions.fail("Test Error: something went wrong inputting the image");
         }
     }
 

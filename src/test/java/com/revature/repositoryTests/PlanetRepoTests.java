@@ -68,12 +68,13 @@ public class PlanetRepoTests {
         Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
     }
 
-    @Test
-    public void happyPlanetCreationWithImage() {
+    @ParameterizedTest
+    @CsvFileSource(resources = "/testData/happyPlanetCreationWithImage.csv", numLinesToSkip = 1)
+    public void happyPlanetCreationWithImage(int planetId, String planetName, int ownerId, String filename, String type) {
         try {
             // Test planet info
-            byte[] image = Image.convertImageToByteArray("JPG-Planet.jpg", "jpg");
-            Planet testPlanet = new Planet(0, "Alderaan", 1, image);
+            byte[] image = Image.convertImageToByteArray(filename, type);
+            Planet testPlanet = new Planet(planetId, planetName, ownerId, image);
 
             // Calling the method
             var response = planet.createPlanet(testPlanet);
@@ -88,6 +89,24 @@ public class PlanetRepoTests {
             Assertions.fail("Test Error: something went wrong inputting the image");
         } catch (SQLException e) {
             Assertions.fail("SQLException occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void sadPlanetCreationWithImage() {
+        try {
+            // Test planet info
+            byte[] image = Image.convertImageToByteArray("GIF-Planet.gif", "gif");
+            Planet testPlanet = new Planet(0, "Mandalor", 1, image);
+
+            // Asserting a SQLException is thrown and the message is correct
+            SQLException exception = Assertions.assertThrows(
+                    SQLException.class,
+                    () -> planet.createPlanet(testPlanet)
+            );
+            Assertions.assertTrue(exception.getMessage().contains("CHECK constraint failed: image_type_check"), "Expected SQL error message to contain match");
+        } catch (IOException e) {
+            Assertions.fail("Test Error: something went wrong inputting the image");
         }
     }
 
