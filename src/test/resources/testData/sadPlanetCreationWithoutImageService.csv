@@ -1,0 +1,7 @@
+planetId,planetName,ownerId,message
+0,,1,Invalid planet name
+0,Planet0000000000000000000000000,1,Invalid planet name
+0,Planet_- 2%,1,Invalid planet name
+0,Mars,1,Invalid planet name
+0,Krypton,10020,Invalid owner identifier
+0,Nidavellir,-1,Invalid owner identifier

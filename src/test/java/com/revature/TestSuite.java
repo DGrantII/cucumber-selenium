@@ -16,7 +16,7 @@ import org.junit.platform.suite.api.Suite;
 
         UserServiceTests.class,
 //        MoonServiceTests.class,
-//        PlanetServiceTests.class,
+        PlanetServiceTests.class,
 //
 //        UserAPITests.class,
 //        MoonAPITests.class,
