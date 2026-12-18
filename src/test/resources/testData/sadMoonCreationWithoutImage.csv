@@ -1,6 +1,0 @@
-moonId,moonName,ownerId,message
-0,,1,NOT NULL constraint failed: moons.name
-0,Moon000000000000000000000000000,1,CHECK constraint failed: name_length_check
-0,Moon-_ 2%,1,CHECK constraint failed: name_character_check
-0,Luna,1,UNIQUE constraint failed: moons.name
-0,Jedha,10020,FOREIGN KEY constraint failed

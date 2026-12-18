@@ -1,0 +1,7 @@
+moonName,ownerId,message
+,1,,NOT NULL constraint failed: moons.name
+Moon000000000000000000000000000,1,,CHECK constraint failed: name_length_check
+Moon-_ 2%,1,,CHECK constraint failed: name_character_check
+Luna,1,,UNIQUE constraint failed: moons.name
+Jedha,10020,,FOREIGN KEY constraint failed
+Andor,1,GIF-Moon.gif,CHECK constraint failed: image_type_check

@@ -33,47 +33,17 @@ public class MoonRepoTests {
 
     // Tests for Moon Creation (TE-67)----------------------------------------------------------------------------------
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/happyMoonCreationWithoutImage.csv", numLinesToSkip = 1)
-    public void happyMoonCreationWithoutImage(int moonId, String moonName, int ownerId) {
+    @CsvFileSource(resources = "/testData/serviceTestData/happyMoonCreation.csv", numLinesToSkip = 1)
+    public void happyMoonCreation(String moonName, int ownerId, String filename) {
         // Test moon info
-        Moon testMoon = new Moon(moonId, moonName, ownerId);
+        Moon testMoon = new Moon(0, moonName, ownerId);
 
         try {
-            // Calling the method
-            var response = moon.createMoon(testMoon);
-
-            // Asserting Moon object returned with assigned moonId inside an Optional object
-            Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
-            Assertions.assertTrue(response.isPresent(), "Expected response to contain an element");
-            var element = response.get();
-            Assertions.assertInstanceOf(Moon.class, element, "Expected response to have a Moon inside the Optional");
-            Assertions.assertTrue(element.getMoonId() > 0, "Expected moonId to be > 0");
-        } catch (SQLException e) {
-            Assertions.fail("A SQLException occurred. " + e.getMessage());
-        }
-    }
-
-    @ParameterizedTest
-    @CsvFileSource(resources = "/testData/sadMoonCreationWithoutImage.csv", numLinesToSkip = 1)
-    public void sadMoonCreationWithoutImage(int moonId, String moonName, int ownerId, String message) {
-        // Test moon info
-        Moon testMoon = new Moon(moonId, moonName, ownerId);
-
-        // Asserting a SQLException is thrown and the message is correct
-        SQLException exception = Assertions.assertThrows(
-                SQLException.class,
-                () -> moon.createMoon(testMoon)
-        );
-        Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
-    }
-
-    @ParameterizedTest
-    @CsvFileSource(resources = "/testData/happyMoonCreationWithImage.csv", numLinesToSkip = 1)
-    public void happyMoonCreationWithImage(int moonId, String moonName, int ownerId, String filename, String type) {
-        try {
-            // Test moon info
-            byte[] image = Image.convertImageToByteArray(filename, type);
-            Moon testMoon = new Moon(moonId, moonName, ownerId, image);
+            // Adding image if test data has image
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testMoon.setImageData(image);
+            }
 
             // Calling the method
             var response = moon.createMoon(testMoon);
@@ -91,19 +61,25 @@ public class MoonRepoTests {
         }
     }
 
-    @Test
-    public void sadMoonCreationWithImage() {
+    @ParameterizedTest
+    @CsvFileSource(resources = "/testData/sadMoonCreation1.csv", numLinesToSkip = 1)
+    public void sadMoonCreation(String moonName, int ownerId, String filename, String message) {
+        // Test moon info
+        Moon testMoon = new Moon(0, moonName, ownerId);
+
         try {
-            // Test planet info
-            byte[] image = Image.convertImageToByteArray("GIF-Moon.gif", "gif");
-            Moon testMoon = new Moon(0, "Andor", 1, image);
+            // Adding image if test data has image
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testMoon.setImageData(image);
+            }
 
             // Asserting a SQLException is thrown and the message is correct
             SQLException exception = Assertions.assertThrows(
                     SQLException.class,
                     () -> moon.createMoon(testMoon)
             );
-            Assertions.assertTrue(exception.getMessage().contains("CHECK constraint failed: image_type_check"), "Expected SQL error message to contain match");
+            Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
         } catch (IOException e) {
             Assertions.fail("Test Error: something went wrong inputting the image");
         }
