@@ -57,7 +57,7 @@ public class UserServiceTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/sadUserCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/sadUserCreation2.csv", numLinesToSkip = 1)
     public void sadUserCreation(String username, String password, String errorMessage) {
         // Initializing test user
         User newUser = new User(0, username, password);

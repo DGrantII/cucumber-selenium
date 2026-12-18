@@ -32,7 +32,7 @@ public class MoonServiceTests {
 
     // Tests for Moon Creation (TE-79)----------------------------------------------------------------------------------
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/happyMoonCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/happyMoonCreation.csv", numLinesToSkip = 1)
     public void happyMoonCreation(String moonName, int ownerId, String filename) {
         try {
             // Initializing test moon
@@ -62,7 +62,7 @@ public class MoonServiceTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/sadMoonCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/sadMoonCreation2.csv", numLinesToSkip = 1)
     public void sadMoonCreation(String moonName, int ownerId, String filename, String message) {
         // Checking if moonName is null
         if (moonName == null) {

@@ -33,7 +33,7 @@ public class MoonRepoTests {
 
     // Tests for Moon Creation (TE-67)----------------------------------------------------------------------------------
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/happyMoonCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/happyMoonCreation.csv", numLinesToSkip = 1)
     public void happyMoonCreation(String moonName, int ownerId, String filename) {
         // Test moon info
         Moon testMoon = new Moon(0, moonName, ownerId);

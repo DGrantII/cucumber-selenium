@@ -34,7 +34,7 @@ public class PlanetRepoTests {
 
     // Tests for Planet Creation (TE-63)-------------------------------------------------------------------------------
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/happyPlanetCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/happyPlanetCreation.csv", numLinesToSkip = 1)
     public void happyPlanetCreation(String planetName, int ownerId, String filename) {
         // Initializing test planet
         Planet testPlanet = new Planet(0, planetName, ownerId);

@@ -31,7 +31,7 @@ public class PlanetServiceTests {
 
     // Tests for Planet Creation (TE-76)--------------------------------------------------------------------------------
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/happyPlanetCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/happyPlanetCreation.csv", numLinesToSkip = 1)
     public void happyPlanetCreation(String planetName, int ownerId, String filename) {
         try {
             // Initializing test planet
@@ -61,7 +61,7 @@ public class PlanetServiceTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/serviceTestData/sadPlanetCreation.csv", numLinesToSkip = 1)
+    @CsvFileSource(resources = "/testData/sadPlanetCreation2.csv", numLinesToSkip = 1)
     public void sadPlanetCreation(String planetName, int ownerId, String filename, String message) {
         // Checking if planetName is null
         if (planetName == null) {
