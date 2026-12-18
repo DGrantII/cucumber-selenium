@@ -182,7 +182,7 @@ public class PlanetServiceTests {
 
             // Asserting an empty List object returned
             Assertions.assertInstanceOf(List.class, response, "Expected response to be a List");
-            Assertions.assertTrue(response.isEmpty(), "Expected response to be empty");
+            Assertions.assertTrue(response.isEmpty(), "Expected response to be empty List");
         } catch (SQLException e) {
             Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
         }

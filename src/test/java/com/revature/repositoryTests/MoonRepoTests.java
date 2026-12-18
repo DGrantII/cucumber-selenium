@@ -69,7 +69,7 @@ public class MoonRepoTests {
 
     @ParameterizedTest
     @CsvFileSource(resources = "/testData/happyMoonCreationWithImage.csv", numLinesToSkip = 1)
-    public void happyPlanetCreationWithImage(int moonId, String moonName, int ownerId, String filename, String type) {
+    public void happyMoonCreationWithImage(int moonId, String moonName, int ownerId, String filename, String type) {
         try {
             // Test moon info
             byte[] image = Image.convertImageToByteArray(filename, type);
