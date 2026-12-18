@@ -35,9 +35,9 @@ public class UserServiceTests {
     // Tests for User Creation (TE-74)----------------------------------------------------------------------------------
     @ParameterizedTest
     @CsvFileSource(resources = "/testData/happyUserCreation.csv", numLinesToSkip = 1)
-    public void happyUserCreation(int id, String username, String password) {
+    public void happyUserCreation(String username, String password) {
         // Initializing test user
-        User newUser = new User(id, username, password);
+        User newUser = new User(0, username, password);
 
         try {
             // Mocking findUserByUsername to return an empty Optional since the user is new
