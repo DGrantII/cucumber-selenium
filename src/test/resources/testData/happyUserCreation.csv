@@ -1,6 +1,6 @@
-id,username,password
-0,Username01,DefaultPassw0rd
-0,Ab3_-,DefaultPassw0rd
-0,Ab3_-0000000000000000000000000,DefaultPassw0rd
-0,DefaultUsername,Pass0
-0,DefaultUsername,Password-_00000000000000000000
+username,password
+Username01,DefaultPassw0rd
+Ab3_-,DefaultPassw0rd
+Ab3_-0000000000000000000000000,DefaultPassw0rd
+DefaultUsername,Pass0
+DefaultUsername,Password-_00000000000000000000

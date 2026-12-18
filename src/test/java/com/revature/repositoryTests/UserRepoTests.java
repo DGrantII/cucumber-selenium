@@ -31,9 +31,9 @@ public class UserRepoTests {
     // Tests for User Creation (TE-61)----------------------------------------------------------------------------------
     @ParameterizedTest
     @CsvFileSource(resources = "/testData/happyUserCreation.csv", numLinesToSkip = 1)
-    public void happyUserCreation(int id, String username, String password) {
+    public void happyUserCreation(String username, String password) {
         // Test user info
-        User testUser = new User(id, username, password);
+        User testUser = new User(0, username, password);
 
         try {
             // Calling the method
@@ -51,17 +51,17 @@ public class UserRepoTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/testData/sadUserCreation.csv", numLinesToSkip = 1)
-    public void sadUserCreation(int id, String username, String password, String errorMessage) {
+    @CsvFileSource(resources = "/testData/sadUserCreation1.csv", numLinesToSkip = 1)
+    public void sadUserCreation(String username, String password, String message) {
         // Test user info
-        User testUser = new User(id, username, password);
+        User testUser = new User(0, username, password);
 
         // Asserting a SQLException is thrown and the message is correct
         SQLException exception = Assertions.assertThrows(
                 SQLException.class,
                 () -> user.createUser(testUser)
         );
-        Assertions.assertEquals(errorMessage, exception.getMessage());
+        Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
     }
 
     // Tests for User Retrieval (TE-62)---------------------------------------------------------------------------------

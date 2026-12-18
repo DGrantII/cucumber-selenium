@@ -58,9 +58,9 @@ public class UserServiceTests {
 
     @ParameterizedTest
     @CsvFileSource(resources = "/testData/serviceTestData/sadUserCreation.csv", numLinesToSkip = 1)
-    public void sadUserCreation(int id, String username, String password, String errorMessage) {
+    public void sadUserCreation(String username, String password, String errorMessage) {
         // Initializing test user
-        User newUser = new User(id, username, password);
+        User newUser = new User(0, username, password);
 
         try {
             // Mocking findUserByUsername to return an empty Optional since the user is new
