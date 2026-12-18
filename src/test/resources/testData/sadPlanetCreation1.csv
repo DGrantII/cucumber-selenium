@@ -1,0 +1,7 @@
+planetName,ownerId,filename,message
+,1,,NOT NULL constraint failed: planets.name
+Planet0000000000000000000000000,1,,CHECK constraint failed: name_length_check
+Planet_- 2%,1,,CHECK constraint failed: name_character_check
+Mars,1,,UNIQUE constraint failed: planets.name
+Krypton,10020,,FOREIGN KEY constraint failed
+Vormir,1,GIF-Planet.gif,CHECK constraint failed: image_type_check

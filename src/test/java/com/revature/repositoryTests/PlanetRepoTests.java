@@ -34,47 +34,17 @@ public class PlanetRepoTests {
 
     // Tests for Planet Creation (TE-63)-------------------------------------------------------------------------------
     @ParameterizedTest
-    @CsvFileSource(resources = {"/testData/happyPlanetCreationWithoutImage.csv"}, numLinesToSkip = 1)
-    public void happyPlanetCreationWithoutImage(int planetId, String planetName, int ownerId) {
-        // Test planet info
-        Planet testPlanet = new Planet(planetId, planetName, ownerId);
+    @CsvFileSource(resources = "/testData/serviceTestData/happyPlanetCreation.csv", numLinesToSkip = 1)
+    public void happyPlanetCreation(String planetName, int ownerId, String filename) {
+        // Initializing test planet
+        Planet testPlanet = new Planet(0, planetName, ownerId);
 
         try {
-            // Calling the method
-            var response = planet.createPlanet(testPlanet);
-
-            // Asserting Planet object with assigned planetId returned inside an Optional object
-            Assertions.assertInstanceOf(Optional.class, response, "Expected response to be an Optional");
-            Assertions.assertTrue(response.isPresent(), "Expected response to contain an element");
-            var element = response.get();
-            Assertions.assertInstanceOf(Planet.class, element, "Expected response to have a Planet inside the Optional");
-            Assertions.assertTrue(element.getPlanetId() > 0, "Expected planetId to be > 0");
-        } catch (SQLException e) {
-            Assertions.fail("A SQLException occurred. " + e.getMessage());
-        }
-    }
-
-    @ParameterizedTest
-    @CsvFileSource(resources = {"/testData/sadPlanetCreationWithoutImage.csv"}, numLinesToSkip = 1)
-    public void sadPlanetCreationWithoutImage(int planetId, String planetName, int ownerId, String message) {
-        // Test planet info
-        Planet testPlanet = new Planet(planetId, planetName, ownerId);
-
-        // Asserting a SQLException is thrown and the message is correct
-        SQLException exception = Assertions.assertThrows(
-                SQLException.class,
-                () -> planet.createPlanet(testPlanet)
-        );
-        Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
-    }
-
-    @ParameterizedTest
-    @CsvFileSource(resources = "/testData/happyPlanetCreationWithImage.csv", numLinesToSkip = 1)
-    public void happyPlanetCreationWithImage(int planetId, String planetName, int ownerId, String filename, String type) {
-        try {
-            // Test planet info
-            byte[] image = Image.convertImageToByteArray(filename, type);
-            Planet testPlanet = new Planet(planetId, planetName, ownerId, image);
+            // Adding image if test data has image
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testPlanet.setImageData(image);
+            }
 
             // Calling the method
             var response = planet.createPlanet(testPlanet);
@@ -92,19 +62,25 @@ public class PlanetRepoTests {
         }
     }
 
-    @Test
-    public void sadPlanetCreationWithImage() {
+    @ParameterizedTest
+    @CsvFileSource(resources = "/testData/sadPlanetCreation1.csv", numLinesToSkip = 1)
+    public void sadPlanetCreation(String planetName, int ownerId, String filename, String message) {
+        // Test planet info
+        Planet testPlanet = new Planet(0, planetName, ownerId);
+
         try {
-            // Test planet info
-            byte[] image = Image.convertImageToByteArray("GIF-Planet.gif", "gif");
-            Planet testPlanet = new Planet(0, "Mandalor", 1, image);
+            // Adding image if test data has image
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testPlanet.setImageData(image);
+            }
 
             // Asserting a SQLException is thrown and the message is correct
             SQLException exception = Assertions.assertThrows(
                     SQLException.class,
                     () -> planet.createPlanet(testPlanet)
             );
-            Assertions.assertTrue(exception.getMessage().contains("CHECK constraint failed: image_type_check"), "Expected SQL error message to contain match");
+            Assertions.assertTrue(exception.getMessage().contains(message), "Expected SQL error message to contain match");
         } catch (IOException e) {
             Assertions.fail("Test Error: something went wrong inputting the image");
         }

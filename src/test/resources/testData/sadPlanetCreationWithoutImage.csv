@@ -1,6 +1,0 @@
-planetId,planetName,ownerId,message
-0,,1,NOT NULL constraint failed: planets.name
-0,Planet0000000000000000000000000,1,CHECK constraint failed: name_length_check
-0,Planet_- 2%,1,CHECK constraint failed: name_character_check
-0,Mars,1,UNIQUE constraint failed: planets.name
-0,Krypton,10020,FOREIGN KEY constraint failed
