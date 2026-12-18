@@ -224,4 +224,25 @@ public class MoonServiceTests {
             Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
         }
     }
+
+    // This tests for DAO not returning true
+    @Test
+    public void sadMoonDeletion2() {
+        // Initializing test data
+        final String MOON_NAME = "Luna";
+
+        try {
+            // Mocking deleteMoon to return false (simulating the moon has not been deleted)
+            Mockito.when(moonDao.deleteMoon(MOON_NAME)).thenReturn(false);
+
+            MoonFail exception = Assertions.assertThrows(
+                    MoonFail.class,
+                    () -> moonService.deleteMoon(MOON_NAME)
+            );
+
+            Assertions.assertEquals("Could not delete the moon", exception.getMessage(), "Expected message to match");
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
 }
