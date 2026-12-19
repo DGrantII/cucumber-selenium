@@ -38,8 +38,7 @@ public class UserAPITests {
                 .contentType(ContentType.JSON)
                 .body(body)
         // Sending request
-        .when()
-                .post("/login")
+        .when().post("/login")
         // Validating response has an id, matches the username, and does not have a value in password
         .then()
                 .statusCode(200)
@@ -63,8 +62,7 @@ public class UserAPITests {
                 .contentType(ContentType.JSON)
                 .body(body)
         // Sending request
-        .when()
-                .post("/login")
+        .when().post("/login")
         // Validating response isn't successful body contains "Invalid credentials"
         .then()
                 .statusCode(400)
@@ -84,8 +82,7 @@ public class UserAPITests {
                 .contentType(ContentType.JSON)
                 .body(body)
         // Sending request
-        .when()
-                .post("/register")
+        .when().post("/register")
         // Validating response is successful and body contains "User created successfully"
         .then()
                 .statusCode(201)
@@ -104,8 +101,7 @@ public class UserAPITests {
                 .contentType(ContentType.JSON)
                 .body(body)
         // Sending request
-        .when()
-                .post("/register")
+        .when().post("/register")
         // Validating response is not successful and error message matches
         .then()
                 .statusCode(400)
@@ -124,11 +120,9 @@ public class UserAPITests {
                 .then().statusCode(200);
 
         // Setting headers
-        given()
-                .filter(session)
+        given().filter(session)
         // Sending request
-        .when()
-                .post("/logout")
+        .when().post("/logout")
         // Validating status code and response message
         .then()
                 .statusCode(401)
@@ -140,8 +134,7 @@ public class UserAPITests {
         // Setting headers
         given()
         // Sending request
-        .when()
-                .post("/logout")
+        .when().post("/logout")
         // Validating status code and response message
         .then()
                 .statusCode(401)
