@@ -16,25 +16,6 @@ public class Image {
 
     /**
      * This static method takes an image stored in src/test/resources/images
-     * and returns a byte array of that image
-     * @param filename The name of the file
-     * @param imageType The image type of the file
-     * @return The byte array of the image data
-     * @throws IOException In case the image cannot be found or something else goes wrong
-     */
-    public static byte[] convertImageToByteArray(String filename, String imageType) throws IOException {
-        String path = imageRoot + filename;
-        BufferedImage bufferedImage = ImageIO.read(new File(path));
-
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-
-        ImageIO.write(bufferedImage, imageType.toLowerCase(Locale.ROOT), baos);
-
-        return baos.toByteArray();
-    }
-
-    /**
-     * This static method takes an image stored in src/test/resources/images
      * and returns a Base64-encoded String of that image
      * @param filename The name of the file
      * @return The Base64-encoded image string
@@ -46,14 +27,5 @@ public class Image {
 
         // Encode bytes into Base64
         return Base64.getEncoder().encodeToString(imageBytes);
-    }
-
-    public static void main(String[] args) {
-        try {
-            byte[] array = convertImageToByteArray("JPG-Planet.jpg", "jpg");
-            System.out.println(Arrays.toString(array));
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
     }
 }
